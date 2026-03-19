@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">✦ Notes</div>
+      <div class="header-actions">
+        <input type="text" id="searchInput" placeholder="Cari catatan..." class="search-input" />
+        <button class="btn-green" onclick="openModal()">+ Baru</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <p class="stats" id="statsText">Memuat...</p>
+    <div class="notes-grid" id="notesGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <p>Belum ada catatan</p>
+      <button class="btn-green" onclick="openModal()">+ Buat Catatan</button>
+    </div>
+  </main>
+
+  <!-- Modal Tambah/Edit -->
+  <div class="overlay" id="overlay" onclick="closeOverlay(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Catatan Baru</h2>
+        <button class="btn-close" onclick="closeModal()">×</button>
+      </div>
+      <input type="hidden" id="noteId" />
+      <div class="form-group">
+        <label>Judul</label>
+        <input type="text" id="noteJudul" class="form-input" placeholder="Judul catatan..." maxlength="255" />
+      </div>
+      <div class="form-group">
+        <label>Isi</label>
+        <textarea id="noteIsi" class="form-textarea" placeholder="Isi catatan..." rows="7"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-gray" onclick="closeModal()">Batal</button>
+        <button class="btn-green" onclick="saveNote()">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hapus -->
+  <div class="overlay" id="overlayDel" onclick="closeDelOverlay(event)">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2>Hapus Catatan?</h2>
+      </div>
+      <p style="color:#a09a92;margin:0 0 24px">Catatan "<strong id="delTitle" style="color:#f0ede8"></strong>" akan dihapus permanen.</p>
+      <div class="modal-foot">
+        <button class="btn-gray" onclick="closeDelModal()">Batal</button>
+        <button class="btn-red" onclick="confirmDelete()">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
